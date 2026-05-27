@@ -144,9 +144,9 @@ body{
 }
 
 .sciss-hero{
-  min-height:84vh;
+  min-height:80vh;
   position:relative;
-  padding:130px 6% 95px;
+  padding:95px 6% 45px;
   display:flex;
   align-items:center;
   overflow:hidden;
@@ -233,7 +233,7 @@ body{
   z-index:3;
   display:flex;
   gap:16px;
-  margin-top:34px;
+  margin-top:22px;
 }
 
 .sciss-floating-cta a{
@@ -526,11 +526,11 @@ body{
 }
 
 .program-hero{
-  min-height:90vh;
+  min-height:80vh;
   position:relative;
   display:flex;
   align-items:center;
-  padding:130px 6% 100px;
+  padding:95px 6% 45px;
   overflow:hidden;
   background-size:cover;
   background-position:center;
@@ -1179,3 +1179,14 @@ body{
   }
 }
 
+.white-info-card a,
+.white-info-card a:visited{
+  color:#06155a;
+  text-decoration:none;
+  font-weight:700;
+  transition:color .25s ease;
+}
+
+.white-info-card a:hover{
+  color:#f97316;
+}
