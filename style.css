@@ -1118,10 +1118,10 @@ body{
     gap:4px;
     padding:10px;
     border-radius:18px;
-    background:rgba(3,14,67,.14);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-    border:1px solid rgba(255,255,255,.05);
+    background:rgba(3,14,67,.48);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+    border:1px solid rgba(255,255,255,.16);
     z-index:60;
   }
 
