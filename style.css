@@ -1107,9 +1107,9 @@ body{
   .program-nav-links,
   .sciss-links{
     display:none;
-    position:fixed;
-    top:76px;
-    right:4%;
+    position:absolute;
+    top:calc(100% + 8px);
+    right:0;
     width:min(260px,72vw);
     max-height:calc(100dvh - 96px);
     overflow-y:auto;
@@ -1117,11 +1117,11 @@ body{
     align-items:stretch;
     gap:4px;
     padding:10px;
-    border-radius:16px;
-    background:rgba(6,21,90,.94);
-    backdrop-filter:blur(14px);
-    box-shadow:0 18px 45px rgba(0,0,0,.45);
-    border:1px solid rgba(255,255,255,.16);
+    border-radius:18px;
+    background:rgba(3,14,67,.14);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.05);
     z-index:60;
   }
 
