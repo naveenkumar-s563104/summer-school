@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SC International Summer School</title>
   <link rel="icon" type="image/png" href="iisclogo.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=awards2026">
 </head>
 <body>
 
@@ -60,6 +60,21 @@
         <a href="#programs" class="sciss-explore">Explore Programs</a>
       </div>
     </div>
+
+    <!-- SCISS 2026 awards: independent hero announcement -->
+    <aside class="sciss-awards-card" aria-label="SCISS 2026 awards announcement">
+      <div class="sciss-awards-card-inner">
+        <h2>🏆 SCISS 2026 AWARDS</h2>
+        <p class="sciss-awards-subtitle">Award Winners Announced!</p>
+        <div class="sciss-awards-buttons">
+          <button type="button" data-sciss-award="0">Human–AI Interaction &amp; Innovation</button>
+          <button type="button" data-sciss-award="1">Leadership Program</button>
+          <button type="button" data-sciss-award="2">Path to Wall Street</button>
+          <button type="button" data-sciss-award="3">Startup Accelerator</button>
+        </div>
+        <p class="sciss-awards-hint">Select a program to celebrate its winners</p>
+      </div>
+    </aside>
   </header>
 
   <!-- PROGRAMS -->
@@ -263,6 +278,103 @@
   </footer>
 
 </section>
+
+
+<!-- Full-screen SCISS Awards Celebration. Kept outside .sciss-home to avoid overflow clipping. -->
+<div class="sciss-awards-overlay" id="sciss-awards-overlay" hidden>
+  <section class="sciss-awards-dialog" role="dialog" aria-modal="true" aria-labelledby="sciss-awards-dialog-title" tabindex="-1">
+    <div class="sciss-awards-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+    <div class="sciss-awards-confetti" aria-hidden="true"></div>
+    <div class="sciss-awards-dialog-content">
+      <div class="sciss-awards-dialog-top">
+        <span class="sciss-awards-pill">✦ SCISS SUMMER 2026 ✦</span>
+        <button type="button" class="sciss-awards-close" aria-label="Close awards popup">×</button>
+      </div>
+      <h2 id="sciss-awards-dialog-title">Award Winners</h2>
+      <p class="sciss-awards-dialog-subtitle">Celebrating talent, creativity &amp; achievement</p>
+      <div class="sciss-awards-poster-frame">
+        <img id="sciss-awards-poster" src="" alt="" loading="eager">
+      </div>
+      <p class="sciss-awards-image-error" hidden>Unable to load the poster. Check that its image file is in the images folder.</p>
+      <div class="sciss-awards-dialog-actions">
+        <button type="button" class="sciss-awards-all">← All Awards</button>
+        <a class="sciss-awards-original" href="#" target="_blank" rel="noopener">View Full-Resolution Image ↗</a>
+        <button type="button" class="sciss-awards-next">Next Award →</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const awards = [
+    { title: 'Human–AI Interaction & Innovation', image: 'images/HAIprogram.jpeg' },
+    { title: 'Leadership Program', image: 'images/LeadershipProgram.jpeg' },
+    { title: 'Path to Wall Street', image: 'images/PathToWallStprogram.jpeg' },
+    { title: 'Startup Accelerator', image: 'images/StartUpAcceleratorProgram.jpeg' }
+  ];
+  const overlay = document.getElementById('sciss-awards-overlay');
+  const dialog = overlay.querySelector('.sciss-awards-dialog');
+  const poster = document.getElementById('sciss-awards-poster');
+  const error = overlay.querySelector('.sciss-awards-image-error');
+  const original = overlay.querySelector('.sciss-awards-original');
+  const closeButton = overlay.querySelector('.sciss-awards-close');
+  let current = 0;
+  let lastFocus = null;
+  let previousOverflow = '';
+  const confetti = overlay.querySelector('.sciss-awards-confetti');
+  const colors = ['#ffca64','#f9a3db','#9fe4ff','#ffffff','#c5a2ff'];
+  for (let i = 0; i < 28; i++) {
+    const piece = document.createElement('i');
+    piece.style.left = `${(i * 37 + 13) % 100}%`;
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = `${5 + (i % 6)}s`;
+    piece.style.animationDelay = `${-i * .43}s`;
+    confetti.appendChild(piece);
+  }
+  function displayAward(index) {
+    current = (index + awards.length) % awards.length;
+    const award = awards[current];
+    overlay.querySelector('#sciss-awards-dialog-title').textContent = award.title;
+    error.hidden = true;
+    poster.hidden = false;
+    poster.alt = `${award.title} — SCISS 2026 award winners poster`;
+    poster.src = award.image;
+    original.href = award.image;
+    dialog.scrollTop = 0;
+  }
+  poster.addEventListener('error', () => { poster.hidden = true; error.hidden = false; });
+  document.querySelectorAll('[data-sciss-award]').forEach(button => {
+    button.addEventListener('click', () => {
+      lastFocus = button;
+      previousOverflow = document.body.style.overflow;
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
+      displayAward(Number(button.dataset.scissAward));
+      closeButton.focus();
+    });
+  });
+  function closeAwards() {
+    overlay.hidden = true;
+    document.body.style.overflow = previousOverflow;
+    poster.removeAttribute('src');
+    if (lastFocus) lastFocus.focus();
+  }
+  closeButton.addEventListener('click', closeAwards);
+  overlay.querySelector('.sciss-awards-all').addEventListener('click', closeAwards);
+  overlay.querySelector('.sciss-awards-next').addEventListener('click', () => displayAward(current + 1));
+  overlay.addEventListener('click', event => { if (event.target === overlay) closeAwards(); });
+  document.addEventListener('keydown', event => {
+    if (overlay.hidden) return;
+    if (event.key === 'Escape') closeAwards();
+    if (event.key === 'Tab') {
+      const focusable = [...dialog.querySelectorAll('button, a[href]')];
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
