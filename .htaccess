@@ -1,6 +1,9 @@
 # Enable Rewrite Engine
 RewriteEngine On
 
+# Redirect legacy Youth Tedtalk Show slug
+RewriteRule ^elite-expression-impact-talk(?:\.html)?/?$ /youth-tedtalk-show.html [R=301,L]
+
 # # Block direct web access to api folder via URL
 # RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+api/
 # RewriteRule ^api/ - [F,L]

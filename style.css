@@ -1442,9 +1442,8 @@ body{
 .sciss-awards-card { 
   position:absolute; 
   right:6%; 
-  top:50%; 
-  transform:translateY(-43%);
-  width:min(420px,36vw); 
+  top:25%; 
+  width:min(420px,34vw); 
   z-index:10; /* Elevated so it floats clearly above the hero background/video */
   border-radius:22px; 
   padding:3px;
@@ -1508,15 +1507,6 @@ body{
 
   .sciss-hero:has(.sciss-awards-card) h1 {
     font-size: clamp(54px, 5.5vw, 88px);
-  }
-
-  .sciss-awards-card {
-    position: absolute;
-    top: 25%;
-    right: 6%;
-    transform: none;
-    width: min(420px, 34vw);
-    margin: 0;
   }
 }
 
