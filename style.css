@@ -1118,10 +1118,11 @@ body{
     gap:4px;
     padding:10px;
     border-radius:18px;
-    background:rgba(3,14,67,.48);
+    background:rgba(255,255,255,.94);
     backdrop-filter:blur(22px);
     -webkit-backdrop-filter:blur(22px);
-    border:1px solid rgba(255,255,255,.16);
+    border:1px solid rgba(6,21,90,.12);
+    box-shadow:0 14px 36px rgba(0,0,0,.25);
     z-index:60;
   }
 
@@ -1139,12 +1140,15 @@ body{
     padding:8px 12px;
     text-align:left;
     border-radius:10px;
+    color:#06155a;
+    opacity:1;
     white-space:nowrap;
   }
 
   .program-nav-links a:hover,
   .sciss-links a:hover{
-    background:rgba(255,255,255,.08);
+    background:rgba(6,21,90,.06);
+    color:#ff7900;
   }
 
   .sciss-hero{
