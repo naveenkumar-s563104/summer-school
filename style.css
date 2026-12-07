@@ -123,21 +123,6 @@ body{
   display:none;
 }
 
-/* Old placeholder logo classes kept only so older pages do not break */
-.program-logo,
-.sciss-logo,
-.footer-logo{
-  width:64px;
-  height:64px;
-  border-radius:50%;
-  border:3px solid #fff;
-  display:grid;
-  place-items:center;
-  font-weight:900;
-  letter-spacing:2px;
-  color:#fff;
-}
-
 /* ---------------- HOMEPAGE HERO VIDEO ---------------- */
 
 .sciss-home{
