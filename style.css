@@ -1143,12 +1143,26 @@ body{
     color:#06155a;
     opacity:1;
     white-space:nowrap;
+    transition:background .15s ease, color .15s ease, transform .15s ease;
   }
 
   .program-nav-links a:hover,
-  .sciss-links a:hover{
-    background:rgba(6,21,90,.06);
+  .program-nav-links a:active,
+  .program-nav-links a:focus-visible,
+  .sciss-links a:hover,
+  .sciss-links a:active,
+  .sciss-links a:focus-visible{
+    background:rgba(6,21,90,.09);
     color:#ff7900;
+    transform:translateX(3px);
+    outline:none;
+  }
+
+  .program-nav-links a[aria-current="page"],
+  .sciss-links a[aria-current="page"]{
+    background:rgba(255,121,0,.12);
+    color:#ff7900;
+    font-weight:700;
   }
 
   .sciss-hero{

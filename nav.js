@@ -12,7 +12,12 @@
     setOpen(!nav.classList.contains('is-open'));
   });
 
+  const currentPage = location.pathname.split('/').pop() || 'index.html';
   nav.querySelectorAll('.sciss-links a, .program-nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage) {
+      link.setAttribute('aria-current', 'page');
+    }
     link.addEventListener('click', () => setOpen(false));
   });
 
