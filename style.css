@@ -207,7 +207,7 @@ body{
 
 .sciss-hero h1{
   font-family:"Rajdhani",sans-serif;
-  font-size:clamp(58px,7vw,104px);
+  font-size:clamp(38px,7vw,104px);
   font-weight:700;
   line-height:.9;
   letter-spacing:-1px;
@@ -594,7 +594,7 @@ body{
 .program-hero h1{
   margin:0;
   font-family:"Rajdhani",sans-serif;
-  font-size:clamp(58px,7vw,104px);
+  font-size:clamp(38px,7vw,104px);
   line-height:.92;
   text-transform:uppercase;
   color:#fff;
@@ -1027,61 +1027,67 @@ body{
 
   .program-nav,
   .sciss-nav{
-    top:14px;
+    top:12px;
     left:4%;
     right:4%;
-    padding:6px 10px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:6px;
+    padding:8px 12px;
     border-radius:18px;
   }
 
   .site-logo{
-    width:42px;
-    height:42px;
+    width:38px;
+    height:38px;
   }
 
   .program-brand,
   .sciss-brand{
-    gap:5px;
+    justify-content:center;
+    gap:8px;
   }
 
   .program-brand strong,
   .sciss-brand strong{
-    font-size:12px;
-    line-height:1;
+    font-size:15px;
+    line-height:1.1;
   }
 
   .program-brand span,
   .sciss-brand span{
-    font-size:9px;
+    font-size:11px;
   }
 
   .program-nav-links,
   .sciss-links{
-    gap:5px;
+    gap:4px 10px;
     flex-wrap:wrap;
-    justify-content:flex-end;
-    max-width:54%;
+    justify-content:center;
+    max-width:100%;
   }
 
   .program-nav-links a,
   .sciss-links a{
-    font-size:10px;
+    font-size:12px;
+    padding:2px 4px;
     white-space:nowrap;
   }
 
   .sciss-hero{
     min-height:auto;
-    padding:150px 6% 80px;
+    padding:165px 6% 70px;
   }
 
   .program-hero{
     min-height:auto;
-    padding:145px 6% 80px;
+    padding:165px 6% 70px;
   }
   .program-hero-content{
   min-height:auto;
   }
 
+  .sciss-hero::after,
   .program-hero::after{
     width:140px;
     height:140px;
@@ -1440,9 +1446,8 @@ body{
   pointer-events:none; z-index:3;
 }
 .sciss-awards-card { 
-  position:absolute; 
-  right:6%; 
-  top:25%; 
+  position:relative; 
+  flex-shrink:0;
   width:min(420px,34vw); 
   z-index:10; /* Elevated so it floats clearly above the hero background/video */
   border-radius:22px; 
@@ -1499,10 +1504,16 @@ body{
 .sciss-awards-confetti i { position:absolute; top:-20px; width:7px; height:13px; border-radius:2px;
   opacity:.75; animation:sciss-awards-fall linear infinite; }
 /* Preserve the existing left hero copy: stack card below it before overlap is possible. */
-/* SCISS Awards — upper-right desktop positioning */
+/* SCISS Awards — desktop flex alignment */
 @media (min-width: 1101px) {
+  .sciss-hero:has(.sciss-awards-card) {
+    justify-content: space-between;
+    gap: 32px;
+    padding-top: 120px;
+  }
+
   .sciss-hero:has(.sciss-awards-card) .sciss-hero-content {
-    max-width: 58%;
+    max-width: 56%;
   }
 
   .sciss-hero:has(.sciss-awards-card) h1 {
