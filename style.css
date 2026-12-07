@@ -141,7 +141,7 @@ body{
 /* ---------------- HOMEPAGE HERO VIDEO ---------------- */
 
 .sciss-home{
-  font-family:"Inter","Poppins",Arial,sans-serif;
+  font-family:"Inter",sans-serif;
   color:#fff;
   background:#06155a;
   overflow:hidden;
@@ -1547,8 +1547,8 @@ body{
   box-shadow:0 20px 55px #0009,0 0 24px #ffad2940; 
 }
 .sciss-awards-card-inner { position:relative; z-index:4; text-align:center; padding:24px 17px 19px; }
-.sciss-awards-card h2 { font-family:"Inter",sans-serif; color:#ffcf69; font-size:clamp(20px,2vw,26px);
-  font-weight:900; line-height:1.2; margin:0; }
+.sciss-awards-card h2 { font-family:"Rajdhani",sans-serif; color:#ffcf69; font-size:clamp(22px,2.2vw,28px);
+  font-weight:700; line-height:1.15; margin:0; }
 .sciss-awards-subtitle { color:#fff; font-size:16px; font-weight:700; margin:8px 0 0; }
 .sciss-awards-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:20px; }
 .sciss-awards-buttons button { min-width:0; min-height:56px; padding:10px 8px; border:1px solid #ffffff55;
@@ -1571,7 +1571,7 @@ body{
   padding:9px 13px; border-radius:99px; border:1px solid #ffc55b77; background:#ffbe3014; }
 .sciss-awards-close { flex-shrink:0; width:44px; height:44px; border-radius:50%; border:1px solid #ffffff66;
   background:#ffffff26; color:#fff; font-size:28px; cursor:pointer; }
-.sciss-awards-dialog h2 { margin:6px 0; color:#fff; font:900 clamp(24px,3vw,38px)/1.2 "Inter",sans-serif; }
+.sciss-awards-dialog h2 { margin:6px 0; color:#fff; font:700 clamp(26px,3vw,42px)/1.15 "Rajdhani",sans-serif; }
 .sciss-awards-dialog-subtitle { color:#dbe5ff; margin:6px 0 18px; font-size:14px; }
 .sciss-awards-poster-frame { position:relative; z-index:2; width:fit-content; max-width:100%; margin:auto;
   padding:6px; border-radius:13px; background:linear-gradient(120deg,#ffd36b,#f68d54,#b690ff,#8ae8e8);
