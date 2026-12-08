@@ -121,20 +121,20 @@ export const AWARDS_2026: AwardProgram[] = [
         ],
       },
       {
+        heading: 'Team Awards',
+        items: [
+          { label: '1st Place Team', winners: ['Alex Hu', 'Mike Tang'] },
+          { label: '2nd Place Team', winners: ['Kyle Chen', 'Kiki Xu', 'Nicole Hu'] },
+          { label: '3rd Place Team', winners: ['Nick Ye', 'Angelo Zhang', 'Youle Yan', 'Zeyang Tao'] },
+        ],
+      },
+      {
         heading: 'Middle & Elementary Divisions',
         items: [
           { label: 'Middle School · 1st Place', winners: ['Angelo Zhang'] },
           { label: 'Middle School · 2nd Place', winners: ['Ricarda Frye'] },
           { label: 'Middle School · 3rd Place', winners: ['Kelly Li'] },
           { label: 'Top Elementary', winners: ['Katie Ye'] },
-        ],
-      },
-      {
-        heading: 'Team Awards',
-        items: [
-          { label: '1st Place Team', winners: ['Alex Hu', 'Mike Tang'] },
-          { label: '2nd Place Team', winners: ['Kyle Chen', 'Kiki Xu', 'Nicole Hu'] },
-          { label: '3rd Place Team', winners: ['Nick Ye', 'Angelo Zhang', 'Youle Yan', 'Zeyang Tao'] },
         ],
       },
       {

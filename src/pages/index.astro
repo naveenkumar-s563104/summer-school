@@ -182,7 +182,7 @@ import {
       <div class="sciss-awards-panels">
         {AWARDS_2026.map((program, progIndex) => (
           <div
-            class="sciss-awards-panel"
+            class:list={['sciss-awards-panel', { 'sciss-awards-panel--four': program.sections.length === 4 }]}
             data-sciss-panel={progIndex}
             data-title={program.title}
             data-subtitle={program.subtitle}
