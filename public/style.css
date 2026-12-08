@@ -1222,7 +1222,7 @@ body{
 
   .sciss-hero{
     min-height:auto;
-    padding:125px 6% 70px;
+    padding:96px 6% 64px;
   }
 
   .program-hero{
@@ -1772,8 +1772,9 @@ body{
 .sciss-awards-confetti i { position:absolute; top:-20px; width:7px; height:13px; border-radius:2px;
   opacity:.75; animation:sciss-awards-fall linear infinite; }
 @media (max-width:700px) {
-  .sciss-kicker { padding-right:92px; }
-  .sciss-awards-badge { top:84px; right:4%; gap:6px; }
+  .sciss-kicker { padding-right:92px; margin-bottom:16px; }
+  .sciss-year-inline { font-size:14px; padding:2px 8px; }
+  .sciss-awards-badge { top:90px; right:4%; gap:6px; }
   .sciss-awards-medallion { width:76px; height:76px; }
   .sciss-awards-badge-label { font-size:10px; padding:3px 8px; }
   .sciss-awards-tabs button { font-size:11px; padding:8px 11px; }
