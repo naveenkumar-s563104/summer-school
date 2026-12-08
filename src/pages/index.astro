@@ -190,18 +190,20 @@ import {
             hidden={progIndex !== 0}
           >
             {program.sections.map((section) => (
-              <div class="sciss-awards-section">
+              <section class="sciss-awards-box">
                 <h3>{section.heading}</h3>
-                <div class="sciss-awards-grid">
+                <div class:list={['sciss-awards-rows', { 'sciss-awards-rows--wide': section.items.length >= 7 }]}>
                   {section.items.map((item) => (
-                    <div class="sciss-award-card">
-                      <span class="sciss-award-label">{item.label}</span>
-                      {item.team && <strong class="sciss-award-team">{item.team}</strong>}
-                      <p class="sciss-award-winners">{item.winners.join(' · ')}</p>
+                    <div class="sciss-award-row">
+                      <span class="sciss-award-label">
+                        {item.label}
+                        {item.team && <em class="sciss-award-team"> ({item.team})</em>}
+                      </span>
+                      <span class="sciss-award-winners">{item.winners.join(', ')}</span>
                     </div>
                   ))}
                 </div>
-              </div>
+              </section>
             ))}
           </div>
         ))}

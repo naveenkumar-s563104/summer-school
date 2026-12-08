@@ -1657,73 +1657,85 @@ body{
 .sciss-awards-overlay { position:fixed; inset:0; z-index:10000; background:rgba(2,8,34,.91);
   backdrop-filter:blur(14px); display:flex; justify-content:center; align-items:center;
   padding:24px; overflow:auto; }
-.sciss-awards-dialog { position:relative; width:min(1180px,100%); max-height:calc(100dvh - 48px);
-  overflow:auto; border-radius:25px; background:radial-gradient(ellipse at 15% 30%,#43327e 0%,transparent 45%),
+.sciss-awards-dialog { position:relative; width:min(1240px,100%); max-height:calc(100dvh - 32px);
+  overflow:auto; border-radius:22px; background:radial-gradient(ellipse at 15% 30%,#43327e 0%,transparent 45%),
   radial-gradient(ellipse at 85% 75%,#125f90 0%,transparent 45%),#0b1645;
   box-shadow:0 25px 90px #000a,0 0 50px #f58a1c33; border:1px solid #ffb13f70; }
-.sciss-awards-dialog-content { position:relative; z-index:4; padding:18px 32px 22px; text-align:center; }
+.sciss-awards-dialog-content { position:relative; z-index:4; padding:16px 26px 18px; text-align:center; }
 .sciss-awards-dialog-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-.sciss-awards-pill { color:#ffdb8c; font-size:12px; font-weight:800; letter-spacing:1px;
-  padding:8px 13px; border-radius:99px; border:1px solid #ffc55b77; background:#ffbe3014; }
-.sciss-awards-close { flex-shrink:0; width:40px; height:40px; border-radius:50%; border:1px solid #ffffff66;
-  background:#ffffff26; color:#fff; font-size:26px; cursor:pointer; }
-.sciss-awards-dialog h2 { margin:6px 0 4px; color:#fff; font:700 clamp(24px,2.6vw,36px)/1.15 "Rajdhani",sans-serif; }
-.sciss-awards-dialog-subtitle { color:#dbe5ff; margin:0 0 14px; font-size:14px; }
+.sciss-awards-pill { color:#ffdb8c; font-size:11px; font-weight:800; letter-spacing:1px;
+  padding:6px 12px; border-radius:99px; border:1px solid #ffc55b77; background:#ffbe3014; }
+.sciss-awards-close { flex-shrink:0; width:36px; height:36px; border-radius:50%; border:1px solid #ffffff66;
+  background:#ffffff26; color:#fff; font-size:24px; line-height:1; cursor:pointer; }
+.sciss-awards-dialog h2 { margin:2px 0; color:#fff; font:700 clamp(22px,2.4vw,32px)/1.1 "Rajdhani",sans-serif; }
+.sciss-awards-dialog-subtitle { color:#dbe5ff; margin:0 0 12px; font-size:13px; }
 .sciss-awards-panels {
   position:relative;
   z-index:2;
   text-align:left;
-  max-height:54dvh;
-  overflow-y:auto;
-  padding:4px 4px 8px;
+}
+.sciss-awards-panel {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  align-items:start;
 }
 .sciss-awards-panel[hidden] { display:none; }
-.sciss-awards-section + .sciss-awards-section { margin-top:20px; }
-.sciss-awards-section h3 {
+.sciss-awards-box {
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;
+  overflow:hidden;
+}
+.sciss-awards-box:has(.sciss-awards-rows--wide) {
+  grid-column:1 / -1;
+}
+.sciss-awards-box h3 {
   font-family:"Rajdhani",sans-serif;
-  font-size:18px;
+  font-size:15px;
   font-weight:700;
-  letter-spacing:.8px;
+  letter-spacing:.7px;
   text-transform:uppercase;
-  color:#ffcc4d;
-  margin:0 0 10px;
-  padding-bottom:6px;
+  color:#ffcf69;
+  background:rgba(4,12,48,.75);
+  margin:0;
+  padding:8px 14px;
   border-bottom:1px solid rgba(255,204,77,.25);
 }
-.sciss-awards-grid {
+.sciss-awards-rows {
+  padding:6px 14px 10px;
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:10px;
+  grid-template-columns:1fr;
 }
-.sciss-award-card {
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.14);
-  border-left:3px solid #f97316;
-  border-radius:12px;
-  padding:12px 14px;
+.sciss-awards-rows--wide {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 22px;
 }
+.sciss-award-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:13px;
+  line-height:1.35;
+}
+.sciss-award-row:last-child { border-bottom:0; }
 .sciss-award-label {
-  display:block;
-  font-size:11px;
   font-weight:800;
-  letter-spacing:.6px;
-  text-transform:uppercase;
   color:#ffcc4d;
-  margin-bottom:4px;
+  white-space:nowrap;
+  flex-shrink:0;
 }
 .sciss-award-team {
-  display:block;
-  font-family:"Rajdhani",sans-serif;
-  font-size:18px;
+  font-style:normal;
   font-weight:700;
   color:#fff;
-  margin-bottom:4px;
 }
 .sciss-award-winners {
-  margin:0;
-  font-size:13px;
-  line-height:1.45;
-  color:#e5edff;
+  color:#e8efff;
+  text-align:right;
 }
 .sciss-awards-dialog-actions { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin-top:20px; }
 .sciss-awards-dialog-actions button,.sciss-awards-original { padding:12px 17px; border:0; border-radius:99px;
@@ -1778,8 +1790,10 @@ body{
   .sciss-awards-dialog-content { padding:15px 12px 22px; }
   .sciss-awards-pill { font-size:10px; letter-spacing:0; }
   .sciss-awards-dialog h2 { font-size:23px; margin-top:15px; }
-  .sciss-awards-panels { max-height:48dvh; }
-  .sciss-awards-grid { grid-template-columns:1fr; }
+  .sciss-awards-panel { grid-template-columns:1fr; }
+  .sciss-awards-rows--wide { grid-template-columns:1fr; }
+  .sciss-award-row { flex-direction:column; gap:2px; }
+  .sciss-award-winners { text-align:left; }
   .sciss-awards-sparkles span { display:none; }
 }
 @media (prefers-reduced-motion:reduce) {
