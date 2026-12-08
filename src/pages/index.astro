@@ -57,6 +57,23 @@ import {
       </button>
       <span class="sciss-awards-badge-label">2026 Winners ↗</span>
     </aside>
+
+    <button
+      type="button"
+      class="sciss-video-toggle"
+      id="sciss-video-toggle"
+      aria-pressed="false"
+      aria-label="Pause background video"
+      title="Pause background video"
+    >
+      <svg class="sciss-icon-pause" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" rx="1.2"></rect>
+        <rect x="14" y="4" width="4" height="16" rx="1.2"></rect>
+      </svg>
+      <svg class="sciss-icon-play" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+        <polygon points="8,4 20,12 8,20"></polygon>
+      </svg>
+    </button>
   </header>
 
   <!-- PROGRAMS -->
@@ -286,7 +303,50 @@ import {
     });
   }
 
-  document.addEventListener('astro:page-load', initAwardsModal);
+  function initHeroVideoToggle() {
+    const video = document.querySelector('.hero-video');
+    const btn = document.getElementById('sciss-video-toggle');
+    if (!video || !btn || btn.dataset.videoBound) return;
+    btn.dataset.videoBound = '1';
+
+    function syncButton(paused) {
+      btn.classList.toggle('is-paused', paused);
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+      btn.setAttribute('title', paused ? 'Play background video' : 'Pause background video');
+    }
+
+    function applyState(paused) {
+      if (paused) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+      syncButton(paused);
+    }
+
+    const stored = localStorage.getItem('scissHeroPaused');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (stored === '1' || (stored === null && reduceMotion)) {
+      applyState(true);
+    } else {
+      syncButton(video.paused);
+    }
+
+    video.addEventListener('play', () => syncButton(false));
+    video.addEventListener('pause', () => syncButton(true));
+
+    btn.addEventListener('click', () => {
+      const nextPaused = !video.paused;
+      localStorage.setItem('scissHeroPaused', nextPaused ? '1' : '0');
+      applyState(nextPaused);
+    });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    initAwardsModal();
+    initHeroVideoToggle();
+  });
 })();
 </script>
 </Layout>

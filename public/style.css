@@ -1271,7 +1271,10 @@ body{
   }
 
   .sciss-floating-cta a{
-    width:220px;
+    width:auto;
+    min-width:220px;
+    padding:14px 28px;
+    white-space:nowrap;
     text-align:center;
   }
 
@@ -1656,6 +1659,32 @@ body{
   backdrop-filter:blur(8px);
   pointer-events:none;
 }
+.sciss-video-toggle {
+  position:absolute;
+  left:50%;
+  bottom:28px;
+  transform:translateX(-50%);
+  z-index:10;
+  width:44px;
+  height:44px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  background:transparent;
+  color:#fff;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.7));
+  cursor:pointer;
+  transition:opacity .2s ease, transform .2s ease;
+}
+.sciss-video-toggle:hover {
+  opacity:.85;
+  transform:translateX(-50%) scale(1.1);
+}
+.sciss-video-toggle .sciss-icon-play { display:none; }
+.sciss-video-toggle.is-paused .sciss-icon-pause { display:none; }
+.sciss-video-toggle.is-paused .sciss-icon-play { display:block; }
 .sciss-awards-tabs {
   display:flex;
   flex-wrap:wrap;
@@ -1794,6 +1823,8 @@ body{
   .sciss-awards-badge { top:90px; right:4%; gap:6px; }
   .sciss-awards-medallion { width:76px; height:76px; }
   .sciss-awards-badge-label { font-size:10px; padding:3px 8px; }
+  .sciss-video-toggle { left:auto; right:4%; bottom:24px; transform:none; width:40px; height:40px; }
+  .sciss-video-toggle:hover { transform:scale(1.1); }
   .sciss-awards-tabs button { font-size:11px; padding:8px 11px; }
   .sciss-awards-overlay { padding:10px; overflow:auto; align-items:flex-start; }
   .sciss-awards-dialog { max-height:calc(100dvh - 20px); overflow:auto; border-radius:17px; }
