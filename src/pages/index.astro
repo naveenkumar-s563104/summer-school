@@ -43,18 +43,19 @@ import {
       </div>
     </div>
 
-    <!-- SCISS 2026 awards: independent hero announcement -->
-    <aside class="sciss-awards-card" aria-label="SCISS 2026 awards announcement">
-      <div class="sciss-awards-card-inner">
-        <h2>🏆 SCISS 2026 AWARDS</h2>
-        <p class="sciss-awards-subtitle">Award Winners Announced!</p>
-        <div class="sciss-awards-buttons">
-          {AWARDS_2026.map((award, index) => (
-            <button type="button" data-sciss-award={index}>{award.title}</button>
-          ))}
-        </div>
-        <p class="sciss-awards-hint">Select a program to celebrate its winners</p>
-      </div>
+    <!-- SCISS 2026 awards: compact circular medallion trigger -->
+    <aside class="sciss-awards-badge" aria-label="SCISS 2026 awards announcement">
+      <button
+        type="button"
+        class="sciss-awards-medallion"
+        data-sciss-award="0"
+        aria-label="Open SCISS 2026 Award Winners"
+      >
+        <span class="sciss-awards-medallion-crop">
+          <img src="images/awards-medallion.jpg" alt="SCISS 2026 Awards Medallion" />
+        </span>
+      </button>
+      <span class="sciss-awards-badge-label">2026 Winners ↗</span>
     </aside>
   </header>
 
@@ -171,6 +172,13 @@ import {
       </div>
       <h2 id="sciss-awards-dialog-title">Award Winners</h2>
       <p class="sciss-awards-dialog-subtitle">Celebrating talent, creativity &amp; achievement</p>
+      <div class="sciss-awards-tabs" role="tablist" aria-label="Select award program">
+        {AWARDS_2026.map((award, index) => (
+          <button type="button" data-sciss-award={index} aria-pressed={index === 0 ? 'true' : 'false'}>
+            {award.title}
+          </button>
+        ))}
+      </div>
       <div class="sciss-awards-poster-frame">
         <img id="sciss-awards-poster" src="" alt="" loading="eager">
       </div>
@@ -219,17 +227,25 @@ import {
     poster.alt = `${award.title} — SCISS 2026 award winners poster`;
     poster.src = award.image;
     original.href = award.image;
+    overlay.querySelectorAll('.sciss-awards-tabs button').forEach((tab, idx) => {
+      const active = idx === current;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-pressed', String(active));
+    });
     dialog.scrollTop = 0;
   }
   poster.addEventListener('error', () => { poster.hidden = true; error.hidden = false; });
   document.querySelectorAll('[data-sciss-award]').forEach(button => {
     button.addEventListener('click', () => {
-      lastFocus = button;
-      previousOverflow = document.body.style.overflow;
-      overlay.hidden = false;
-      document.body.style.overflow = 'hidden';
+      const wasHidden = overlay.hidden;
+      if (wasHidden) {
+        lastFocus = button;
+        previousOverflow = document.body.style.overflow;
+        overlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
       displayAward(Number(button.dataset.scissAward));
-      closeButton.focus();
+      if (wasHidden) closeButton.focus();
     });
   });
   function closeAwards() {
