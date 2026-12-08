@@ -36,11 +36,22 @@ export const ACTIVE_PROGRAMS_2027 = [
     datesFull: 'July 11 – July 24, 2027',
     session: 'Session 1',
     grades: 'Grades 8–12+',
-    title: 'Path to Wall Street',
+    title: 'Path to Wall Street Investment',
     description:
       'Learn market thinking, stock analysis, investment strategy, portfolio simulation, and financial decision-making.',
-    applySummary:
-      'Two-week residential session combining financial markets, portfolio simulation, leadership, and supervised campus life.',
+    tuition: SITE_INFO.tuition2027,
+  },
+  {
+    slug: 'leadership-arts-english.html',
+    cardClass: 'arts',
+    tag: 'Leadership · Arts · English',
+    datesShort: 'Jul 11 – Jul 24, 2027',
+    datesFull: 'July 11 – July 24, 2027',
+    session: 'Session 1',
+    grades: 'Grades 4–12+',
+    title: 'Elite Leadership, Art and English',
+    description:
+      'Strengthen English communication, creativity, leadership confidence, cultural learning, and global expression.',
     tuition: SITE_INFO.tuition2027,
   },
   {
@@ -51,29 +62,26 @@ export const ACTIVE_PROGRAMS_2027 = [
     datesFull: 'July 25 – August 7, 2027',
     session: 'Session 2',
     grades: 'Grades 6–12+',
-    title: 'SuperTeen Venture Accelerator',
+    title: 'SuperTeen VentureX',
     description:
       'Build startup ideas, develop business models, practice pitching, and turn creativity into real execution.',
-    applySummary:
-      'Two-week residential session combining venture building, mentorship, pitching, leadership, and student showcases.',
     tuition: SITE_INFO.tuition2027,
   },
 ] as const;
 
 export const ARCHIVE_PROGRAMS_2026 = [
   { title: 'Human–AI Innovation', href: 'human-ai-innovation.html' },
-  { title: 'Leadership, Arts & English', href: 'leadership-arts-english.html' },
   { title: 'Youth Tedtalk Show', href: 'youth-tedtalk-show.html' },
   { title: 'Olympic Champion Fencing', href: 'olympic-champion-fencing.html' },
 ] as const;
 
 export const FOOTER_PROGRAMS = [
   { title: 'Human–AI Innovation', href: 'human-ai-innovation.html' },
-  { title: 'Path to Wall Street', href: 'path-to-wall-street.html' },
-  { title: 'SuperTeen Venture Accelerator', href: 'superteen-venture-accelerator.html' },
+  { title: 'Path to Wall Street Investment', href: 'path-to-wall-street.html' },
+  { title: 'SuperTeen VentureX', href: 'superteen-venture-accelerator.html' },
   { title: 'Youth Tedtalk Show', href: 'youth-tedtalk-show.html' },
   { title: 'Olympic Champion Fencing', href: 'olympic-champion-fencing.html' },
-  { title: 'Leadership, Arts & English', href: 'leadership-arts-english.html' },
+  { title: 'Elite Leadership, Art and English', href: 'leadership-arts-english.html' },
 ] as const;
 
 export const FOOTER_EXPLORE = [
