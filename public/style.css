@@ -185,6 +185,20 @@ body{
   max-width:920px;
 }
 
+.sciss-year-pill{
+  display:inline-block;
+  margin-bottom:10px;
+  padding:5px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,204,77,.65);
+  background:rgba(255,204,77,.16);
+  color:#ffcc4d;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
 .sciss-kicker{
   color:#ffcc4d;
   font-weight:700;
