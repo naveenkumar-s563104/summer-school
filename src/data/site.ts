@@ -31,7 +31,7 @@ export const ACTIVE_PROGRAMS_2027 = [
   {
     slug: 'path-to-wall-street.html',
     cardClass: 'finance',
-    tag: 'Investment & Leadership',
+    tag: 'Finance & Investment',
     datesShort: 'Jul 11 – Jul 24, 2027',
     datesFull: 'July 11 – July 24, 2027',
     session: 'Session 1',
@@ -57,7 +57,7 @@ export const ACTIVE_PROGRAMS_2027 = [
   {
     slug: 'superteen-venture-accelerator.html',
     cardClass: 'startup',
-    tag: 'Entrepreneurship & Leadership',
+    tag: 'Entrepreneurship',
     datesShort: 'Jul 25 – Aug 07, 2027',
     datesFull: 'July 25 – August 7, 2027',
     session: 'Session 2',
