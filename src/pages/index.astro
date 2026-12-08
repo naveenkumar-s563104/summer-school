@@ -216,71 +216,77 @@ import {
 </div>
 <script is:inline>
 (() => {
-  const overlay = document.getElementById('sciss-awards-overlay');
-  const dialog = overlay.querySelector('.sciss-awards-dialog');
-  const titleEl = overlay.querySelector('#sciss-awards-dialog-title');
-  const subtitleEl = overlay.querySelector('.sciss-awards-dialog-subtitle');
-  const closeButton = overlay.querySelector('.sciss-awards-close');
-  const panels = [...overlay.querySelectorAll('.sciss-awards-panel')];
-  let current = 0;
-  let lastFocus = null;
-  let previousOverflow = '';
-  const confetti = overlay.querySelector('.sciss-awards-confetti');
-  const colors = ['#ff9a24','#2563eb','#f59e0b','#7c3aed','#0ea5e9'];
-  for (let i = 0; i < 28; i++) {
-    const piece = document.createElement('i');
-    piece.style.left = `${(i * 37 + 13) % 100}%`;
-    piece.style.background = colors[i % colors.length];
-    piece.style.animationDuration = `${5 + (i % 6)}s`;
-    piece.style.animationDelay = `${-i * .43}s`;
-    confetti.appendChild(piece);
-  }
-  function displayAward(index) {
-    current = (index + panels.length) % panels.length;
-    const activePanel = panels[current];
-    titleEl.textContent = activePanel.dataset.title || 'Award Winners';
-    subtitleEl.textContent = activePanel.dataset.subtitle || '';
-    panels.forEach((panel, idx) => {
-      panel.hidden = idx !== current;
-    });
-    overlay.querySelectorAll('.sciss-awards-tabs button').forEach((tab, idx) => {
-      const active = idx === current;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-pressed', String(active));
-    });
-    dialog.scrollTop = 0;
-  }
-  document.querySelectorAll('[data-sciss-award]').forEach(button => {
-    button.addEventListener('click', () => {
-      const wasHidden = overlay.hidden;
-      if (wasHidden) {
-        lastFocus = button;
-        previousOverflow = document.body.style.overflow;
-        overlay.hidden = false;
-        document.body.style.overflow = 'hidden';
-      }
-      displayAward(Number(button.dataset.scissAward));
-      if (wasHidden) closeButton.focus();
-    });
-  });
-  function closeAwards() {
-    overlay.hidden = true;
-    document.body.style.overflow = previousOverflow;
-    if (lastFocus) lastFocus.focus();
-  }
-  closeButton.addEventListener('click', closeAwards);
-  overlay.querySelector('.sciss-awards-home').addEventListener('click', closeAwards);
-  overlay.addEventListener('click', event => { if (event.target === overlay) closeAwards(); });
-  document.addEventListener('keydown', event => {
-    if (overlay.hidden) return;
-    if (event.key === 'Escape') closeAwards();
-    if (event.key === 'Tab') {
-      const focusable = [...dialog.querySelectorAll('button, a[href]')];
-      const first = focusable[0], last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  function initAwardsModal() {
+    const overlay = document.getElementById('sciss-awards-overlay');
+    if (!overlay || overlay.dataset.awardsBound) return;
+    overlay.dataset.awardsBound = '1';
+
+    const dialog = overlay.querySelector('.sciss-awards-dialog');
+    const titleEl = overlay.querySelector('#sciss-awards-dialog-title');
+    const subtitleEl = overlay.querySelector('.sciss-awards-dialog-subtitle');
+    const closeButton = overlay.querySelector('.sciss-awards-close');
+    const panels = [...overlay.querySelectorAll('.sciss-awards-panel')];
+    let current = 0;
+    let lastFocus = null;
+    let previousOverflow = '';
+    const confetti = overlay.querySelector('.sciss-awards-confetti');
+    const colors = ['#ff9a24','#2563eb','#f59e0b','#7c3aed','#0ea5e9'];
+    for (let i = 0; i < 28; i++) {
+      const piece = document.createElement('i');
+      piece.style.left = `${(i * 37 + 13) % 100}%`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDuration = `${5 + (i % 6)}s`;
+      piece.style.animationDelay = `${-i * .43}s`;
+      confetti.appendChild(piece);
     }
-  });
+    function displayAward(index) {
+      current = (index + panels.length) % panels.length;
+      const activePanel = panels[current];
+      titleEl.textContent = activePanel.dataset.title || 'Award Winners';
+      subtitleEl.textContent = activePanel.dataset.subtitle || '';
+      panels.forEach((panel, idx) => {
+        panel.hidden = idx !== current;
+      });
+      overlay.querySelectorAll('.sciss-awards-tabs button').forEach((tab, idx) => {
+        const active = idx === current;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-pressed', String(active));
+      });
+      dialog.scrollTop = 0;
+    }
+    document.querySelectorAll('[data-sciss-award]').forEach(button => {
+      button.addEventListener('click', () => {
+        const wasHidden = overlay.hidden;
+        if (wasHidden) {
+          lastFocus = button;
+          previousOverflow = document.body.style.overflow;
+          overlay.hidden = false;
+          document.body.style.overflow = 'hidden';
+        }
+        displayAward(Number(button.dataset.scissAward));
+        if (wasHidden) closeButton.focus();
+      });
+    });
+    function closeAwards() {
+      overlay.hidden = true;
+      document.body.style.overflow = previousOverflow;
+      if (lastFocus) lastFocus.focus();
+    }
+    closeButton.addEventListener('click', closeAwards);
+    overlay.querySelector('.sciss-awards-home').addEventListener('click', closeAwards);
+    overlay.addEventListener('click', event => { if (event.target === overlay) closeAwards(); });
+    overlay.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeAwards();
+      if (event.key === 'Tab') {
+        const focusable = [...dialog.querySelectorAll('button, a[href]')];
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', initAwardsModal);
 })();
 </script>
 </Layout>
