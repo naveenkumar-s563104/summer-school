@@ -1656,9 +1656,9 @@ body{
 .sciss-awards-overlay[hidden] { display:none!important; }
 .sciss-awards-overlay { position:fixed; inset:0; z-index:10000; background:rgba(2,8,34,.82);
   backdrop-filter:blur(12px); display:flex; justify-content:center; align-items:center;
-  padding:16px; overflow:auto; }
-.sciss-awards-dialog { position:relative; width:min(1240px,100%); max-height:calc(100dvh - 32px);
-  overflow:auto; border-radius:22px; background:linear-gradient(180deg,#ffffff 0%,#f2f6ff 100%);
+  padding:14px; overflow:hidden; }
+.sciss-awards-dialog { position:relative; width:min(1240px,100%);
+  overflow:visible; border-radius:22px; background:linear-gradient(180deg,#ffffff 0%,#f2f6ff 100%);
   box-shadow:0 25px 90px #000a,0 0 40px #ffad2933; border:1px solid #f59e0b66; }
 .sciss-awards-dialog-content { position:relative; z-index:4; padding:12px 20px 14px; text-align:center; }
 .sciss-awards-dialog-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
@@ -1692,6 +1692,11 @@ body{
 }
 .sciss-awards-panel:not(.sciss-awards-panel--four) .sciss-awards-box:has(.sciss-awards-rows--wide) {
   grid-column:1 / -1;
+}
+.sciss-awards-panel:not(.sciss-awards-panel--four):has(.sciss-awards-rows--wide) .sciss-awards-box:first-child {
+  grid-column:1 / -1;
+  width:min(640px,100%);
+  justify-self:center;
 }
 .sciss-awards-box h3 {
   font-family:"Rajdhani",sans-serif;
@@ -1787,8 +1792,8 @@ body{
 @media (max-width:700px) {
   .sciss-awards-medallion { width:132px; height:132px; }
   .sciss-awards-tabs button { font-size:11px; padding:8px 11px; }
-  .sciss-awards-overlay { padding:10px; }
-  .sciss-awards-dialog { max-height:calc(100dvh - 20px); border-radius:17px; }
+  .sciss-awards-overlay { padding:10px; overflow:auto; align-items:flex-start; }
+  .sciss-awards-dialog { max-height:calc(100dvh - 20px); overflow:auto; border-radius:17px; }
   .sciss-awards-dialog-content { padding:15px 12px 22px; }
   .sciss-awards-pill { font-size:10px; letter-spacing:0; }
   .sciss-awards-dialog h2 { font-size:23px; margin-top:15px; }
