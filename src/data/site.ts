@@ -86,9 +86,152 @@ export const FOOTER_EXPLORE = [
   { title: 'Privacy Policy & Terms', href: 'privacy-policy.html' },
 ] as const;
 
-export const AWARDS_2026 = [
-  { title: 'Human–AI Interaction & Innovation', image: 'images/HAIprogram.jpeg' },
-  { title: 'Leadership Program', image: 'images/LeadershipProgram.jpeg' },
-  { title: 'Path to Wall Street', image: 'images/PathToWallStprogram.jpeg' },
-  { title: 'Startup Accelerator', image: 'images/StartUpAcceleratorProgram.jpeg' },
-] as const;
+export interface AwardItem {
+  label: string;
+  team?: string;
+  winners: string[];
+}
+
+export interface AwardSection {
+  heading: string;
+  items: AwardItem[];
+}
+
+export interface AwardProgram {
+  title: string;
+  subtitle: string;
+  image: string;
+  sections: AwardSection[];
+}
+
+export const AWARDS_2026: AwardProgram[] = [
+  {
+    title: 'Human–AI Interaction & Innovation',
+    subtitle: 'SCISS HAI Program Awards · Summer 2026',
+    image: 'images/HAIprogram.jpeg',
+    sections: [
+      {
+        heading: 'Individual Project Awards',
+        items: [
+          { label: 'Top 1', winners: ['Alex Hu'] },
+          { label: 'Top 2', winners: ['May Gao'] },
+          { label: 'Top 3', winners: ['Kyle Chen'] },
+          { label: 'Top 5', winners: ['Mike Tang', 'Nick Ye'] },
+          { label: 'Top 10', winners: ['Kiki Xu', 'Zhengtong Li', 'John Shi', 'Nicole Hu', 'Youle Yan'] },
+        ],
+      },
+      {
+        heading: 'Middle & Elementary Divisions',
+        items: [
+          { label: 'Middle School · 1st Place', winners: ['Angelo Zhang'] },
+          { label: 'Middle School · 2nd Place', winners: ['Ricarda Frye'] },
+          { label: 'Middle School · 3rd Place', winners: ['Kelly Li'] },
+          { label: 'Top Elementary', winners: ['Katie Ye'] },
+        ],
+      },
+      {
+        heading: 'Team Awards',
+        items: [
+          { label: '1st Place Team', winners: ['Alex Hu', 'Mike Tang'] },
+          { label: '2nd Place Team', winners: ['Kyle Chen', 'Kiki Xu', 'Nicole Hu'] },
+          { label: '3rd Place Team', winners: ['Nick Ye', 'Angelo Zhang', 'Youle Yan', 'Zeyang Tao'] },
+        ],
+      },
+      {
+        heading: 'Special Recognition Awards',
+        items: [
+          { label: 'Creative Spark', winners: ['Mike Tang'] },
+          { label: 'Comeback Kid', winners: ['Youle Yan'] },
+          { label: 'Most Competitive', winners: ['John Shi'] },
+          { label: 'Hustle Champion', winners: ['Zhengtong Li'] },
+          { label: 'Inquisitive Mind', winners: ['Frank Chen'] },
+          { label: 'Achievement', winners: ['Yolanda Wang'] },
+          { label: 'Outstanding Effort', winners: ['Zeyang Tao'] },
+          { label: 'Youth Leadership', winners: ['Zoe Zhang'] },
+          { label: 'Youth Leadership', winners: ['Alex Hu', 'May Gao'] },
+          { label: 'Most Influential', winners: ['King Wang'] },
+          { label: 'Guardian Angel', winners: ['Selina Yue'] },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Leadership Program',
+    subtitle: 'Mini TedTalk Leadership Awards · Summer 2026',
+    image: 'images/LeadershipProgram.jpeg',
+    sections: [
+      {
+        heading: 'Top Placements',
+        items: [
+          { label: 'First Place', winners: ['Anaya Senior'] },
+          { label: 'Second Place', winners: ['Katie Ye'] },
+          { label: 'Third Place', winners: ['Adam Zhang'] },
+        ],
+      },
+      {
+        heading: 'Special Awards',
+        items: [
+          { label: 'Youth Leadership Award', winners: ['Zhihao Zhou'] },
+          { label: 'Rising Star Award', winners: ['Yilin Zhang'] },
+          { label: 'Most Creative Award', winners: ['Kelly Li'] },
+          { label: 'Exceptional Independent Research Award', winners: ['Sydney Lin'] },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Path to Wall Street',
+    subtitle: 'Path to Wall St Investment Competition · Summer 2026',
+    image: 'images/PathToWallStprogram.jpeg',
+    sections: [
+      {
+        heading: 'Top Placements',
+        items: [
+          { label: '1st Place', team: "Daniel's slave", winners: ['Daniel Liu', 'Kyle Chen', "Leonardo D'Alessio"] },
+          { label: '2nd Place', team: 'BTS', winners: ['Tyler Chen', 'Manfred Yan', 'Jerry Qin'] },
+          { label: '3rd Place', team: 'Carmayoxi', winners: ['Carmen Liu', 'May Gao', 'Yolanda Wang', 'Lingxi Zhou'] },
+        ],
+      },
+      {
+        heading: 'Team & Research Awards',
+        items: [
+          { label: 'Dream Team: Best Investors', winners: ['Kyle Yau', 'Stanley Ma', 'Xavior Chen'] },
+          { label: 'Most Creative Team', team: 'FCL', winners: ['Fay Lin', 'Xizhuo (Cecily) Zhao', 'Hanyi (Lucy) Zhang'] },
+          { label: 'Rising Stars Team', team: 'Venatones', winners: ['Sunny Luo', 'Frank Chen', 'Hannah Pan'] },
+          { label: 'Youth Leadership Team', team: 'Horses', winners: ['Alex Hu', 'Mike Tang', 'Charlotte Wu'] },
+          { label: 'Exceptional Independent Research Award', winners: ['Sydney Lin'] },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Startup Accelerator',
+    subtitle: 'SuperTeen Venture X · Start Up Accelerator Program',
+    image: 'images/StartUpAcceleratorProgram.jpeg',
+    sections: [
+      {
+        heading: 'Top Placements',
+        items: [
+          { label: '1st Place', team: 'Sentinel AI', winners: ['Nicholas Ye', 'Adrianna Harmon', 'Ziqi Rong'] },
+          { label: '2nd Place', team: 'CycleSpark', winners: ['Yihe Liu', 'Lingxi Zhou', 'Xinyue Zhang'] },
+          { label: '3rd Place', team: 'Fera', winners: ['Yilin Zhang', 'Yingqian Luo', 'Bowen Hou'] },
+        ],
+      },
+      {
+        heading: 'Category & Special Awards',
+        items: [
+          { label: 'Middle School Champion', team: 'Findr', winners: ['Jojo Ye', 'Katie Ye', 'Adam Zhang'] },
+          { label: 'Best Research Award', team: 'OmniKit', winners: ['Frank Chen', 'Hannah Pan', 'Alex Hu'] },
+          { label: 'Most Social Impact Award', winners: ['May Gao', 'Zelie Boudaliez', 'Leonardo Harmon'] },
+          { label: 'Best Presentation Award', team: 'EcoData', winners: ['Alan Wang', 'Ruolang Yuan', 'Terrance Yau', 'Yeefun Chen'] },
+          { label: 'Best Team Work', team: 'Feel You Next Watch', winners: ['Manfred Yan', 'Qianlin Wang', "Leonardo D'Alessio"] },
+          { label: 'Most Creative Innovation Award', team: 'VistaShield', winners: ['Yingao Tang', 'Zixing Wu', 'Zhihao Zhou'] },
+          { label: 'Youth Leadership Award', winners: ['Alan Wang', 'Jojo Ye', 'Adrianna Harmon', 'Zelie Boudaliez'] },
+          { label: 'Influencer of the Year Award', winners: ['Tony Yu'] },
+          { label: 'Influencer of the Summer', winners: ['Katie Ye'] },
+          { label: 'Counselor of the Year', winners: ['Sunny Luo', 'Jonathan Dai', 'Vincent Hill', 'Nicholas Ye', 'Selina Yue', 'King Wang', 'Rosie Liu', 'Alan Wang'] },
+        ],
+      },
+    ],
+  },
+];

@@ -179,31 +179,49 @@ import {
           </button>
         ))}
       </div>
-      <div class="sciss-awards-poster-frame">
-        <img id="sciss-awards-poster" src="" alt="" loading="eager">
+      <div class="sciss-awards-panels">
+        {AWARDS_2026.map((program, progIndex) => (
+          <div
+            class="sciss-awards-panel"
+            data-sciss-panel={progIndex}
+            data-title={program.title}
+            data-subtitle={program.subtitle}
+            data-image={program.image}
+            hidden={progIndex !== 0}
+          >
+            {program.sections.map((section) => (
+              <div class="sciss-awards-section">
+                <h3>{section.heading}</h3>
+                <div class="sciss-awards-grid">
+                  {section.items.map((item) => (
+                    <div class="sciss-award-card">
+                      <span class="sciss-award-label">{item.label}</span>
+                      {item.team && <strong class="sciss-award-team">{item.team}</strong>}
+                      <p class="sciss-award-winners">{item.winners.join(' · ')}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
-      <p class="sciss-awards-image-error" hidden>Unable to load the poster. Check that its image file is in the images folder.</p>
       <div class="sciss-awards-dialog-actions">
-        <a class="sciss-awards-original" href="#" target="_blank" rel="noopener">View Full-Resolution Image ↗</a>
-        <button type="button" class="sciss-awards-next">Next Award →</button>
+        <a class="sciss-awards-original" href={AWARDS_2026[0].image} target="_blank" rel="noopener">View Original Poster ↗</a>
+        <button type="button" class="sciss-awards-next">Next Program →</button>
       </div>
     </div>
   </section>
 </div>
 <script is:inline>
 (() => {
-  const awards = [
-    { title: 'Human–AI Interaction & Innovation', image: 'images/HAIprogram.jpeg' },
-    { title: 'Leadership Program', image: 'images/LeadershipProgram.jpeg' },
-    { title: 'Path to Wall Street', image: 'images/PathToWallStprogram.jpeg' },
-    { title: 'Startup Accelerator', image: 'images/StartUpAcceleratorProgram.jpeg' }
-  ];
   const overlay = document.getElementById('sciss-awards-overlay');
   const dialog = overlay.querySelector('.sciss-awards-dialog');
-  const poster = document.getElementById('sciss-awards-poster');
-  const error = overlay.querySelector('.sciss-awards-image-error');
+  const titleEl = overlay.querySelector('#sciss-awards-dialog-title');
+  const subtitleEl = overlay.querySelector('.sciss-awards-dialog-subtitle');
   const original = overlay.querySelector('.sciss-awards-original');
   const closeButton = overlay.querySelector('.sciss-awards-close');
+  const panels = [...overlay.querySelectorAll('.sciss-awards-panel')];
   let current = 0;
   let lastFocus = null;
   let previousOverflow = '';
@@ -218,14 +236,14 @@ import {
     confetti.appendChild(piece);
   }
   function displayAward(index) {
-    current = (index + awards.length) % awards.length;
-    const award = awards[current];
-    overlay.querySelector('#sciss-awards-dialog-title').textContent = award.title;
-    error.hidden = true;
-    poster.hidden = false;
-    poster.alt = `${award.title} — SCISS 2026 award winners poster`;
-    poster.src = award.image;
-    original.href = award.image;
+    current = (index + panels.length) % panels.length;
+    const activePanel = panels[current];
+    titleEl.textContent = activePanel.dataset.title || 'Award Winners';
+    subtitleEl.textContent = activePanel.dataset.subtitle || '';
+    original.href = activePanel.dataset.image || '#';
+    panels.forEach((panel, idx) => {
+      panel.hidden = idx !== current;
+    });
     overlay.querySelectorAll('.sciss-awards-tabs button').forEach((tab, idx) => {
       const active = idx === current;
       tab.classList.toggle('is-active', active);
@@ -233,7 +251,6 @@ import {
     });
     dialog.scrollTop = 0;
   }
-  poster.addEventListener('error', () => { poster.hidden = true; error.hidden = false; });
   document.querySelectorAll('[data-sciss-award]').forEach(button => {
     button.addEventListener('click', () => {
       const wasHidden = overlay.hidden;
@@ -250,7 +267,6 @@ import {
   function closeAwards() {
     overlay.hidden = true;
     document.body.style.overflow = previousOverflow;
-    poster.removeAttribute('src');
     if (lastFocus) lastFocus.focus();
   }
   closeButton.addEventListener('click', closeAwards);
