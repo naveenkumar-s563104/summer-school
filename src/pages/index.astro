@@ -184,7 +184,6 @@ import {
       </div>
       <p class="sciss-awards-image-error" hidden>Unable to load the poster. Check that its image file is in the images folder.</p>
       <div class="sciss-awards-dialog-actions">
-        <button type="button" class="sciss-awards-all">← All Awards</button>
         <a class="sciss-awards-original" href="#" target="_blank" rel="noopener">View Full-Resolution Image ↗</a>
         <button type="button" class="sciss-awards-next">Next Award →</button>
       </div>
@@ -255,7 +254,6 @@ import {
     if (lastFocus) lastFocus.focus();
   }
   closeButton.addEventListener('click', closeAwards);
-  overlay.querySelector('.sciss-awards-all').addEventListener('click', closeAwards);
   overlay.querySelector('.sciss-awards-next').addEventListener('click', () => displayAward(current + 1));
   overlay.addEventListener('click', event => { if (event.target === overlay) closeAwards(); });
   document.addEventListener('keydown', event => {
