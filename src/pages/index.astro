@@ -209,8 +209,7 @@ import {
         ))}
       </div>
       <div class="sciss-awards-dialog-actions">
-        <a class="sciss-awards-original" href={AWARDS_2026[0].image} target="_blank" rel="noopener">View Original Poster ↗</a>
-        <button type="button" class="sciss-awards-next">Next Program →</button>
+        <button type="button" class="sciss-awards-home">← Home</button>
       </div>
     </div>
   </section>
@@ -221,14 +220,13 @@ import {
   const dialog = overlay.querySelector('.sciss-awards-dialog');
   const titleEl = overlay.querySelector('#sciss-awards-dialog-title');
   const subtitleEl = overlay.querySelector('.sciss-awards-dialog-subtitle');
-  const original = overlay.querySelector('.sciss-awards-original');
   const closeButton = overlay.querySelector('.sciss-awards-close');
   const panels = [...overlay.querySelectorAll('.sciss-awards-panel')];
   let current = 0;
   let lastFocus = null;
   let previousOverflow = '';
   const confetti = overlay.querySelector('.sciss-awards-confetti');
-  const colors = ['#ffca64','#f9a3db','#9fe4ff','#ffffff','#c5a2ff'];
+  const colors = ['#ff9a24','#2563eb','#f59e0b','#7c3aed','#0ea5e9'];
   for (let i = 0; i < 28; i++) {
     const piece = document.createElement('i');
     piece.style.left = `${(i * 37 + 13) % 100}%`;
@@ -242,7 +240,6 @@ import {
     const activePanel = panels[current];
     titleEl.textContent = activePanel.dataset.title || 'Award Winners';
     subtitleEl.textContent = activePanel.dataset.subtitle || '';
-    original.href = activePanel.dataset.image || '#';
     panels.forEach((panel, idx) => {
       panel.hidden = idx !== current;
     });
@@ -272,7 +269,7 @@ import {
     if (lastFocus) lastFocus.focus();
   }
   closeButton.addEventListener('click', closeAwards);
-  overlay.querySelector('.sciss-awards-next').addEventListener('click', () => displayAward(current + 1));
+  overlay.querySelector('.sciss-awards-home').addEventListener('click', closeAwards);
   overlay.addEventListener('click', event => { if (event.target === overlay) closeAwards(); });
   document.addEventListener('keydown', event => {
     if (overlay.hidden) return;
