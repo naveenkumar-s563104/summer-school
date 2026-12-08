@@ -1580,18 +1580,19 @@ body{
   pointer-events:none; z-index:3;
 }
 .sciss-awards-badge {
-  position:relative;
-  flex-shrink:0;
+  position:absolute;
+  top:112px;
+  right:6%;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:10px;
+  gap:8px;
   z-index:10;
 }
 .sciss-awards-medallion {
   position:relative;
-  width:176px;
-  height:176px;
+  width:132px;
+  height:132px;
   padding:4px;
   border:0;
   border-radius:50%;
@@ -1616,12 +1617,12 @@ body{
   transform:scale(1.06);
 }
 .sciss-awards-badge-label {
-  font:700 12px "Inter",sans-serif;
+  font:700 11px "Inter",sans-serif;
   letter-spacing:.3px;
   color:#ffcf69;
   background:rgba(6,21,90,.65);
   border:1px solid rgba(255,207,105,.45);
-  padding:6px 14px;
+  padding:5px 12px;
   border-radius:999px;
   backdrop-filter:blur(8px);
   pointer-events:none;
@@ -1758,39 +1759,11 @@ body{
 .sciss-awards-confetti { position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; border-radius:inherit; }
 .sciss-awards-confetti i { position:absolute; top:-20px; width:7px; height:13px; border-radius:2px;
   opacity:.75; animation:sciss-awards-fall linear infinite; }
-/* Preserve the existing left hero copy: stack card below it before overlap is possible. */
-/* SCISS Awards — desktop flex alignment */
-@media (min-width: 1101px) {
-  .sciss-hero:has(.sciss-awards-badge) {
-    justify-content: space-between;
-    gap: 32px;
-    padding-top: 120px;
-  }
-
-  .sciss-hero:has(.sciss-awards-badge) .sciss-hero-content {
-    max-width: 68%;
-  }
-
-  .sciss-hero:has(.sciss-awards-badge) h1 {
-    font-size: clamp(54px, 5.5vw, 88px);
-  }
-}
-
-/* Tablets and mobile — keep the medallion below hero content */
-@media (max-width: 1100px) {
-  .sciss-hero:has(.sciss-awards-badge) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 28px;
-  }
-
-  .sciss-awards-badge {
-    align-self: center;
-    margin: 0 auto 6px;
-  }
-}
 @media (max-width:700px) {
-  .sciss-awards-medallion { width:132px; height:132px; }
+  .sciss-kicker { padding-right:92px; }
+  .sciss-awards-badge { top:84px; right:4%; gap:6px; }
+  .sciss-awards-medallion { width:76px; height:76px; }
+  .sciss-awards-badge-label { font-size:10px; padding:3px 8px; }
   .sciss-awards-tabs button { font-size:11px; padding:8px 11px; }
   .sciss-awards-overlay { padding:10px; overflow:auto; align-items:flex-start; }
   .sciss-awards-dialog { max-height:calc(100dvh - 20px); overflow:auto; border-radius:17px; }
@@ -1808,24 +1781,7 @@ body{
   .sciss-awards-confetti i,.sciss-awards-sparkles span { animation:none!important; }
 }
 
-/* ===== SCROLL REVEAL & GALLERY LIGHTBOX ===== */
-.reveal-on-scroll {
-  opacity:0;
-  transform:translateY(18px);
-  transition:opacity .45s ease, transform .45s ease;
-}
-.reveal-on-scroll.is-revealed {
-  opacity:1;
-  transform:none;
-}
-@media (prefers-reduced-motion:reduce) {
-  .reveal-on-scroll {
-    opacity:1;
-    transform:none;
-    transition:none;
-  }
-}
-
+/* ===== GALLERY LIGHTBOX ===== */
 .gallery-grid img {
   cursor:zoom-in;
 }
