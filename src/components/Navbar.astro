@@ -1,0 +1,41 @@
+---
+import { NAV_LINKS, SITE_INFO } from '../data/site';
+
+interface Props {
+  variant?: 'home' | 'subpage';
+}
+
+const { variant = 'subpage' } = Astro.props;
+const isHome = variant === 'home';
+const navClass = isHome ? 'sciss-nav' : 'program-nav';
+const brandClass = isHome ? 'sciss-brand' : 'program-brand';
+const linksClass = isHome ? 'sciss-links' : 'program-nav-links';
+---
+
+<nav class={navClass}>
+  <a href="index.html" class={brandClass}>
+    <img src="iisclogo.png" alt="SCISS Logo" class="site-logo" />
+    <div>
+      <strong>{SITE_INFO.brandTitle}</strong>
+      <span>{SITE_INFO.brandSubtitle}</span>
+    </div>
+  </a>
+
+  <button
+    type="button"
+    class="sciss-menu-toggle"
+    aria-label="Toggle navigation menu"
+    aria-expanded="false"
+  >
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class={linksClass}>
+    {NAV_LINKS.map((item) => <a href={item.href}>{item.label}</a>)}
+    {isHome && (
+      <a href={SITE_INFO.wechatUrl} target="_blank" rel="noopener noreferrer">
+        中文
+      </a>
+    )}
+  </div>
+</nav>

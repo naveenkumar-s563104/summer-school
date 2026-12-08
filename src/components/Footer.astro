@@ -1,0 +1,52 @@
+---
+import { FOOTER_EXPLORE, FOOTER_PROGRAMS, SITE_INFO } from '../data/site';
+
+interface Props {
+  showWechat?: boolean;
+}
+
+const { showWechat = false } = Astro.props;
+---
+
+<footer class="sciss-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="iisclogo.png" alt="SCISS Logo" class="site-logo" />
+      <h3>SC INTERNATIONAL<br />SUMMER SCHOOL</h3>
+      <p>
+        Fully immersive residential summer programs focused on AI,
+        leadership, entrepreneurship, innovation, and global learning.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Programs</h4>
+      {FOOTER_PROGRAMS.map((prog) => <a href={prog.href}>{prog.title}</a>)}
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      {FOOTER_EXPLORE.map((link) => <a href={link.href}>{link.title}</a>)}
+      {showWechat && (
+        <a href={SITE_INFO.wechatUrl} target="_blank" rel="noopener noreferrer">
+          中文介绍
+        </a>
+      )}
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>
+        {SITE_INFO.addressLine1}<br />
+        {SITE_INFO.addressLine2}
+      </p>
+      <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>
+      <a href={SITE_INFO.phoneHref}>{SITE_INFO.phoneDisplay}</a>
+      <a href="contact.html">Contact Page</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © {SITE_INFO.copyrightYear} {SITE_INFO.fullName}. All rights reserved.
+  </div>
+</footer>

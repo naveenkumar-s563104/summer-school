@@ -1,15 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SC International Summer School (SCISS) offers residential summer programs in AI, finance, entrepreneurship, public speaking, fencing, and leadership in Springfield, MA.">
-  <title>SC International Summer School</title>
-  <link rel="icon" type="image/png" href="iisclogo.png">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import {
+  ACTIVE_PROGRAMS_2027,
+  ARCHIVE_PROGRAMS_2026,
+  AWARDS_2026,
+} from '../data/site';
+---
 
+<Layout
+  title="SC International Summer School"
+  description="SC International Summer School (SCISS) offers residential summer programs in AI, finance, entrepreneurship, public speaking, fencing, and leadership in Springfield, MA."
+>
 <section class="sciss-home">
 
   <!-- HERO -->
@@ -18,30 +21,7 @@
       <source src="sciss-hero.mp4" type="video/mp4">
     </video>
 
-    <nav class="sciss-nav">
-      <a href="index.html" class="sciss-brand">
-        <img src="iisclogo.png" alt="SCISS Logo" class="site-logo">
-        <div>
-          <strong>SC International</strong>
-          <span>Summer School</span>
-        </div>
-      </a>
-
-      <button type="button" class="sciss-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <div class="sciss-links">
-        <a href="index.html">Home</a>
-        <a href="#programs">Programs</a>
-        <a href="why-sciss.html">Why SCISS</a>
-        <a href="campus-life.html">Campus Life</a>
-        <a href="staff.html">Team</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="apply.html">Apply</a>
-        <a href="contact.html">Contact</a>
-        <a href="https://mp.weixin.qq.com/s/I8BFKB756i1LBZ715cFjHA" target="_blank" rel="noopener noreferrer">
-  中文
-</a>
-      </div>
-    </nav>
+    <Navbar variant="home" />
 
     <div class="sciss-hero-content">
       <p class="sciss-kicker">Full-Time International Elite Residential Summer School</p>
@@ -69,10 +49,9 @@
         <h2>🏆 SCISS 2026 AWARDS</h2>
         <p class="sciss-awards-subtitle">Award Winners Announced!</p>
         <div class="sciss-awards-buttons">
-          <button type="button" data-sciss-award="0">Human–AI Interaction &amp; Innovation</button>
-          <button type="button" data-sciss-award="1">Leadership Program</button>
-          <button type="button" data-sciss-award="2">Path to Wall Street</button>
-          <button type="button" data-sciss-award="3">Startup Accelerator</button>
+          {AWARDS_2026.map((award, index) => (
+            <button type="button" data-sciss-award={index}>{award.title}</button>
+          ))}
         </div>
         <p class="sciss-awards-hint">Select a program to celebrate its winners</p>
       </div>
@@ -87,42 +66,28 @@
     </div>
 
     <div class="program-grid program-grid--two">
-
-      <article class="program-card finance">
-        <div>
-          <span>Investment &amp; Leadership</span>
-          <div class="card-meta">
-            <strong>Jul 11 – Jul 24, 2027</strong>
-            <small>Session 1 · Grades 8–12+</small>
+      {ACTIVE_PROGRAMS_2027.map((program) => (
+        <article class={`program-card ${program.cardClass}`}>
+          <div>
+            <span>{program.tag}</span>
+            <div class="card-meta">
+              <strong>{program.datesShort}</strong>
+              <small>{program.session} · {program.grades}</small>
+            </div>
+            <h3>{program.title}</h3>
+            <p>{program.description}</p>
           </div>
-          <h3>Path to Wall Street</h3>
-          <p>Learn market thinking, stock analysis, investment strategy, portfolio simulation, and financial decision-making.</p>
-        </div>
-        <a href="path-to-wall-street.html">Explore Program</a>
-      </article>
-
-      <article class="program-card startup">
-        <div>
-          <span>Entrepreneurship &amp; Leadership</span>
-          <div class="card-meta">
-            <strong>Jul 25 – Aug 07, 2027</strong>
-            <small>Session 2 · Grades 6–12+</small>
-          </div>
-          <h3>SuperTeen Venture Accelerator</h3>
-          <p>Build startup ideas, develop business models, practice pitching, and turn creativity into real execution.</p>
-        </div>
-        <a href="superteen-venture-accelerator.html">Explore Program</a>
-      </article>
-
+          <a href={program.slug}>Explore Program</a>
+        </article>
+      ))}
     </div>
 
     <details class="program-archive">
       <summary>2026 Program Archive</summary>
       <div class="program-archive-links">
-        <a href="human-ai-innovation.html">Human–AI Innovation</a>
-        <a href="leadership-arts-english.html">Leadership, Arts &amp; English</a>
-        <a href="youth-tedtalk-show.html">Youth Tedtalk Show</a>
-        <a href="olympic-champion-fencing.html">Olympic Champion Fencing</a>
+        {ARCHIVE_PROGRAMS_2026.map((item) => (
+          <a href={item.href}>{item.title}</a>
+        ))}
       </div>
     </details>
   </section>
@@ -189,52 +154,7 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="sciss-footer">
-    <div class="footer-grid">
-
-      <div class="footer-brand">
-        <img src="iisclogo.png" alt="SCISS Logo" class="footer-site-logo">
-        <h3>SC INTERNATIONAL<br>SUMMER SCHOOL</h3>
-        <p>Full-Time International Elite Residential Summer School</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Programs</h4>
-        <a href="human-ai-innovation.html">Human–AI Innovation</a>
-        <a href="path-to-wall-street.html">Path to Wall Street</a>
-        <a href="superteen-venture-accelerator.html">SuperTeen Venture Accelerator</a>
-        <a href="youth-tedtalk-show.html">Youth Tedtalk Show</a>
-        <a href="olympic-champion-fencing.html">Olympic Champion Fencing</a>
-        <a href="leadership-arts-english.html">Leadership, Arts & English</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="why-sciss.html">Why SCISS</a>
-        <a href="campus-life.html">Campus Life</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="staff.html">Team</a>
-        <a href="apply.html">Apply</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy-policy.html">Privacy Policy &amp; Terms</a>
-        <a href="https://mp.weixin.qq.com/s/I8BFKB756i1LBZ715cFjHA" target="_blank" rel="noopener noreferrer">
-  中文介绍
-</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p>1 Ames Hill Dr<br>Springfield, MA 01105, USA</p>
-        <a href="mailto:sciss@springfieldca.org">sciss@springfieldca.org</a>
-        <a href="tel:+19299281085">+1 929-928-1085</a>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      © 2027 SC International Summer School. All rights reserved.
-    </div>
-  </footer>
+  <Footer showWechat={true} />
 
 </section>
 
@@ -263,7 +183,7 @@
     </div>
   </section>
 </div>
-<script>
+<script is:inline>
 (() => {
   const awards = [
     { title: 'Human–AI Interaction & Innovation', image: 'images/HAIprogram.jpeg' },
@@ -334,7 +254,4 @@
   });
 })();
 </script>
-
-<script src="nav.js" defer></script>
-</body>
-</html>
+</Layout>
